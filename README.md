@@ -101,9 +101,9 @@ Dedicated **BusLume hardware** is also under development. The current direction 
 
 BusLume can also be developed and tested with compatible CAN interfaces during the project's hardware development phase.
 
-### ESP32 + MCP2518FD standalone CAN/CAN FD prototype
+### ESP32 + MCP2518FD standalone CAN prototype
 
-The current working standalone controller uses an **ESP32 DevKit V1 (30-pin)**, an **MCP2518FD** module, a 128x64 I²C OLED, a PS2 joystick and two buttons. It supports autonomous monitoring/transmission plus USB and Bluetooth SLCAN operation.
+The current working standalone controller uses an **ESP32 DevKit V1 (30-pin)**, an **MCP2518FD** module, a 128x64 I²C OLED, a PS2 joystick and two buttons. It supports autonomous monitoring/transmission plus USB and Bluetooth SLCAN operation. It starts in listen-only mode and transmits only when you send a frame, supports 5 kbit/s to 1 Mbit/s including 800 kbit/s, and shows live frames on the OLED Monitor.
 
 The complete tested firmware, illustrated wiring guide, EasyEDA schematic and exact net-label tables are published here:
 

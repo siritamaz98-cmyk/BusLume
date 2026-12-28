@@ -1,6 +1,6 @@
 # BusLume ESP32 + MCP2518FD standalone CAN controller
 
-This directory contains the tested BusLume firmware and wiring documentation for the standalone ESP32 CAN/CAN FD prototype.
+This directory contains the tested BusLume firmware and wiring documentation for the standalone ESP32 CAN prototype. The MCP2518FD supports CAN FD, but this firmware uses classic CAN 2.0A/2.0B only.
 
 The device can work autonomously from its OLED and joystick, or as a USB/Bluetooth SLCAN-compatible adapter for BusLume and compatible host software.
 
