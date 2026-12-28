@@ -6,7 +6,7 @@ The device can work autonomously from its OLED and joystick, or as a USB/Bluetoo
 
 ## Files
 
-- [`BusLume_MCP2518FD_Full.ino`](BusLume_MCP2518FD_Full.ino) - full working ESP32 firmware.
+- [`BusLume_MCP2518FD_Full.ino`](BusLume_MCP2518FD_Full.ino) - full working ESP32 firmware (fix3, December 2026).
 - [`docs/BusLume_Wiring_and_Net_Labels_EN.pdf`](docs/BusLume_Wiring_and_Net_Labels_EN.pdf) - illustrated English wiring guide, schematic and exact net-label tables.
 - [`docs/BusLume_Schematic.pdf`](docs/BusLume_Schematic.pdf) - original EasyEDA schematic export.
 
@@ -45,32 +45,44 @@ Follow the labels printed on the actual MCP2518FD module. Header order and pin n
 ## Firmware features
 
 - Classical CAN 2.0A/2.0B operation through the MCP2518FD.
-- Selectable arbitration rates from 5 kbit/s to 1 Mbit/s.
+- Selectable arbitration rates from 5 kbit/s to 1 Mbit/s, including 800 kbit/s (SLCAN `S7`).
 - USB Serial at 115200 baud.
 - Bluetooth Classic SPP, device name `BusLume-ESP32`.
 - Lawicel/SLCAN-compatible host commands.
-- Offline OLED menus in the order Monitor, Transmitter and Saved.
+- Offline OLED menus in the order Monitor, Transmitter, Saved frames and Sensor presets.
 - Single-shot transmission and periodic transmission from the current editor frame.
 - Persistent saved-frame list in ESP32 Preferences.
-- Receive monitor, transmission counters and error recovery.
+- Passive start: the device boots and monitors in ListenOnly mode and enters Normal mode only to transmit or on the host `O` command.
+- OLED Monitor with the four latest IDs and their data, frames per second and lost-frame counter; a short press pauses the list.
+- Bus-off detection with up to three recovery attempts, then a fallback to ListenOnly.
+- Bluetooth frames are sent in batches without blocking CAN reception; frames that cannot be delivered are counted as LOST.
+- Local periodic transmission stops as soon as a USB or Bluetooth host connects.
+- Sensor presets: demo-only reference screens; the physical simulator output stays locked off in this build.
 - Host connection screen and local-control lock while USB or Bluetooth is active.
 
 ## Local controls
 
 ### Transmitter
 
-- Joystick left/right: select ID, DLC, DATA, period or bitrate.
+- Joystick left/right: select ID, DLC, DATA or period.
 - Joystick up/down: change the selected value; stronger Y-axis deflection repeats faster.
 - Short joystick press: send the current frame once.
 - Long joystick press: save the current frame; the popup appears after the save completes.
 - GPIO26 button: start or stop periodic transmission of the current editor frame.
-- While periodic transmission is active, editing is locked to period and bitrate to prevent accidental ID/DATA changes.
+- While periodic transmission is active, editing is locked to the period to prevent accidental ID/DATA changes.
 
 ### Saved
 
 - Joystick up/down: choose a saved frame.
 - Short joystick press: load the selected frame into Transmitter.
 - Long joystick press: delete the selected frame and show the trash popup.
+- Short GPIO26 press: send the selected frame once.
+- Hold GPIO26 for 1 s: start SEND ALL for every saved frame with its own period; a short press stops it.
+
+### Monitor
+
+- Joystick up/down: change the bitrate.
+- Short joystick or GPIO26 press: pause or resume the frame list.
 
 ### Navigation
 
